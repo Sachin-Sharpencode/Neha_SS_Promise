@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day 💙</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Card */
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: fadeUp 1.2s ease;
+    color: white;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(22px, 6vw, 28px);
+    margin-bottom: 15px;
+}
+
+.message {
+    font-size: clamp(14px, 4vw, 16px);
+    line-height: 1.8;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    width: 100%;
+    border-radius: 30px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    color: #1f4037;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hidden {
+    display: none;
+    margin-top: 20px;
+    font-size: clamp(14px, 4vw, 15px);
+    line-height: 1.7;
+    animation: fadeIn 1.5s forwards;
+}
+
+/* Floating soft particles */
+.particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 20; i++) {
+    const dot = document.createElement("div");
+    dot.className = "particle";
+    dot.style.left = Math.random() * 100 + "vw";
+    dot.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(dot);
+}
+</script>
+
+<div class="card">
+
+    <h1>Happy Promise Day, Neha 💙</h1>
+
+    <div class="message">
+        Aaj main koi filmy promise nahi karunga.<br><br>
+
+        Bas itna promise karta hoon —<br>
+        jab tum weak feel karo,<br>
+        main strong rahunga.<br><br>
+
+        Jab tum khichdi khana nahi chaho 🥣<br>
+        main pyaar se daant bhi dunga 😌<br>
+        kyunki tumhara theek rehna<br>
+        mere liye important hai.<br><br>
+
+        TB temporary hai.<br>
+        Tum permanent ho. 💙
+    </div>
+
+    <button onclick="showMore()">One more promise 💌</button>
+
+    <div id="extra" class="hidden">
+        Main promise karta hoon —<br><br>
+
+        Tumhara health first hoga.<br>
+        Mood swings bhi accept honge.<br>
+        Slow days bhi chalega.<br><br>
+
+        Main bhaagunga nahi.<br>
+        Main pressure nahi banaunga.<br><br>
+
+        Bas tum khayal rakhna…<br>
+        baaki main hoon. 💙
+    </div>
+
+</div>
+
+<script>
+function showMore() {
+    document.getElementById("extra").style.display = "block";
+}
+</script>
+
+</body>
+</html>
